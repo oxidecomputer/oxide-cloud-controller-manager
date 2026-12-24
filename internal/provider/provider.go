@@ -124,8 +124,11 @@ func (o *Oxide) Routes() (cloudprovider.Routes, bool) {
 	return nil, false
 }
 
-// Zones is purposefully unimplemented. Zone and region information is retrieved
-// from [InstancesV2.InstanceMetadata] instead.
+// Zones is required by [cloudprovider.Interface] but is unsupported.
+//
+// Deprecated: Zones is deprecated in favor of retrieving zone/region
+// information from [Oxide.InstancesV2]. This interface will not be called
+// if [Oxide.InstancesV2] is enabled.
 func (o *Oxide) Zones() (cloudprovider.Zones, bool) {
 	return nil, false
 }
